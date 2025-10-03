@@ -1,0 +1,103 @@
+<header class="bg-dark text-white text-center py-3">
+  <h1>Products</h1>
+</header>
+
+<div class="container my-4">
+
+  <!-- Inventario -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white">Inventario</div>
+    <div class="card-body" style="height: 150px; overflow-y:auto;">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of productData; track $index) {
+            <tr>
+              <td>{{ item.id }}</td>
+              <td>{{ item.name }}</td>
+              <td>{{ item.description }}</td>
+              <td>{{ item.price }}</td>
+              <td>{{ item.stock }}</td>
+              <td>{{ item.status }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Input ID -->
+  <div class="mb-3">
+    <label for="id" class="form-label">ID del producto</label>
+    <input type="text" class="form-control" [(ngModel)]="inputId" placeholder="Ingrese ID" />
+  </div>
+
+  <!-- Formulario CRUD -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-success text-white">Gestión de Producto</div>
+    <div class="card-body">
+      <form>
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" [(ngModel)]="selectedProduct.name" name="name">
+          </div>
+          <div class="col-md-6">
+            <label for="description" class="form-label">Description</label>
+            <input type="text" class="form-control" id="description" [(ngModel)]="selectedProduct.description" name="description">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input type="number" class="form-control" id="price" [(ngModel)]="selectedProduct.price" name="price">
+          </div>
+          <div class="col-md-4">
+            <label for="stock" class="form-label">Stock</label>
+            <input type="number" class="form-control" id="stock" [(ngModel)]="selectedProduct.stock" name="stock">
+          </div>
+          <div class="col-md-4">
+            <label for="status" class="form-label">Status</label>
+            <input type="text" class="form-control" id="status" [(ngModel)]="selectedProduct.status" name="status" readonly>
+          </div>
+        </div>
+
+        <!-- Botones CRUD -->
+        <div class="d-flex justify-content-around">
+          <button type="button" class="btn btn-primary" (click)="buscar()">Buscar</button>
+          <button type="button" class="btn btn-success" (click)="crear()">Crear</button>
+          <button type="button" class="btn btn-warning" (click)="modificar()">Modificar</button>
+          <button type="button" class="btn btn-danger" (click)="eliminar()">Eliminar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detalle -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-info text-white">Detalle del producto</div>
+    <div class="card-body">
+      @if (selectedProduct) {
+        <p><strong>ID:</strong> {{ selectedProduct.id }}</p>
+        <p><strong>Name:</strong> {{ selectedProduct.name }}</p>
+        <p><strong>Description:</strong> {{ selectedProduct.description }}</p>
+        <p><strong>Price:</strong> {{ selectedProduct.price }}</p>
+        <p><strong>Stock:</strong> {{ selectedProduct.stock }}</p>
+        <p><strong>Status:</strong> {{ selectedProduct.status }}</p>
+      } @else {
+        <p class="text-muted">Aquí aparecerá la información del producto buscado...</p>
+      }
+    </div>
+  </div>
+
+</div>
